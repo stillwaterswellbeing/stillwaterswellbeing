@@ -2771,3 +2771,37 @@ html {
   position: relative;
   z-index: 2;
 }
+
+/* FINAL OVERRIDE — keep the navigation bar floating at the top while scrolling */
+.hero .site-nav {
+  position: fixed !important;
+  top: 8px !important;
+  left: 28px !important;
+  right: 28px !important;
+  width: auto !important;
+  z-index: 10000 !important;
+}
+
+/* Keep page sections from jumping underneath the fixed navigation on anchor links. */
+html {
+  scroll-padding-top: 112px;
+}
+
+@media (max-width: 900px) {
+  .hero .site-nav {
+    left: 14px !important;
+    right: 14px !important;
+    top: 8px !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero .site-nav {
+    left: 10px !important;
+    right: 10px !important;
+    top: 8px !important;
+  }
+  html {
+    scroll-padding-top: 88px;
+  }
+}
