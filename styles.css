@@ -3600,3 +3600,50 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .hero-meet-band::before { transition: none; }
 }
+
+
+/* GLOBAL FLOATING NAVIGATION — keep above every section and image on every scroll position. */
+.site-nav {
+  position: fixed !important;
+  top: 10px !important;
+  left: 28px !important;
+  right: 28px !important;
+  z-index: 2147483000 !important;
+  isolation: isolate;
+  transform: none !important;
+}
+.site-nav .nav-inner {
+  position: relative;
+  z-index: 1;
+  min-height: 82px;
+  border: 1px solid rgba(255,255,255,.52);
+  border-radius: 5px;
+  background: rgba(248,247,237,.84);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow: 0 10px 38px rgba(8,30,23,.13), inset 0 1px 0 rgba(255,255,255,.7);
+}
+/* Keep page sections and their image layers below the fixed navigation. */
+.site-nav, .site-nav * {
+  -webkit-transform-style: flat;
+}
+@media (max-width: 900px) {
+  .site-nav { left: 14px !important; right: 14px !important; top: 8px !important; }
+  .site-nav .nav-inner { min-height: 70px; gap: 12px; padding: 8px 14px; }
+  .site-nav .brand img { width: 125px !important; max-height: 55px !important; }
+  .site-nav .nav-links { gap: 10px; }
+  .site-nav .nav-links a { font-size: .52rem; letter-spacing: .07em; }
+  .site-nav .nav-cta { font-size: .54rem; padding: 9px 10px; }
+}
+@media (max-width: 680px) {
+  .site-nav { left: 10px !important; right: 10px !important; top: 8px !important; }
+  .site-nav .nav-inner { min-height: 64px; padding: 7px 10px; justify-content: space-between; }
+  .site-nav .brand { flex: 0 1 175px; }
+  .site-nav .brand img { width: 116px !important; max-height: 48px !important; }
+  .site-nav .menu-toggle { display: block; margin-left: auto; }
+  .site-nav .nav-cta { display: none; }
+  .site-nav .nav-links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 20px; background: rgba(248,247,237,.96); border: 1px solid rgba(255,255,255,.7); border-radius: 4px; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 14px 34px rgba(8,30,23,.16); align-items: flex-start; flex-direction: column; gap: 16px; }
+  .site-nav .nav-links.open { display: flex; }
+  .site-nav .nav-links a { font-size: .66rem; letter-spacing: .09em; }
+  html { scroll-padding-top: 88px; }
+}
