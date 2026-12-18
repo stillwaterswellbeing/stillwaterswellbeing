@@ -3028,8 +3028,8 @@ html {
   width: 100%;
   max-width: 390px;
   height: auto;
-  filter: brightness(0) invert(1);
-  opacity: .94;
+  filter: drop-shadow(0 0 8px rgba(244, 222, 181, .62)) drop-shadow(0 0 20px rgba(218, 177, 103, .34)) drop-shadow(0 0 34px rgba(244, 222, 181, .18));
+  opacity: 1;
 }
 
 /* Editorial introduction strip directly beneath the hero, like reference image 2. */
@@ -3168,8 +3168,8 @@ html {
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: .98;
+  filter: drop-shadow(0 0 8px rgba(244, 222, 181, .62)) drop-shadow(0 0 20px rgba(218, 177, 103, .34)) drop-shadow(0 0 34px rgba(244, 222, 181, .18));
+  opacity: 1;
 }
 @media (min-width: 901px) {
   .hero-layout-two { padding-top: 150px; padding-bottom: 88px; }
@@ -3204,8 +3204,8 @@ html {
 .principle-icon{color:#efb64f}
 .principle-icon svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .hero-emblem-wrap{justify-content:center;align-items:center}
-.hero-emblem-glass{width:min(100%,470px);padding:clamp(42px,5vw,68px);border:1px solid rgba(239,218,174,.56);border-radius:50%;background:rgba(7,55,42,.22);box-shadow:0 0 0 13px rgba(255,255,255,.035),0 22px 65px rgba(0,0,0,.14);-webkit-backdrop-filter:none;backdrop-filter:none}
-.hero-emblem-glass img{width:100%;max-width:390px;filter:brightness(0) invert(1);opacity:.98}
+.hero-emblem-glass{width:min(100%,470px);aspect-ratio:1;padding:0;overflow:hidden;border:1px solid rgba(239,218,174,.72);border-radius:50%;background:#123f32;box-shadow:0 0 0 8px rgba(239,218,174,.10),0 0 24px rgba(239,218,174,.20),0 22px 65px rgba(0,0,0,.18);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero-emblem-glass img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:drop-shadow(0 0 7px rgba(244,222,181,.22));opacity:1}
 .hero-layout-button.primary{background:#174b3b;border-color:rgba(255,255,255,.68)}
 .hero-layout-button.secondary{color:#fffaf0;border-color:rgba(255,255,255,.76);background:rgba(7,53,41,.20)}
 .hero-layout-button.secondary:hover{background:rgba(255,255,255,.13)}
@@ -3646,4 +3646,729 @@ html {
   .site-nav .nav-links.open { display: flex; }
   .site-nav .nav-links a { font-size: .66rem; letter-spacing: .09em; }
   html { scroll-padding-top: 88px; }
+}
+
+/* MOBILE-ONLY refinement: intentional hero emblem placement and a balanced Meet Michelle layout.
+   Desktop/tablet styling above is deliberately untouched. */
+@media (max-width: 680px) {
+  .hero-layout-two {
+    padding-top: 112px;
+    padding-bottom: 42px;
+  }
+
+  .hero-layout-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  /* Give the circular logo its own calm, centred position beneath the floating menu. */
+  .hero-emblem-wrap {
+    order: -1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 2px;
+  }
+  .hero-emblem-glass {
+    width: min(54vw, 210px);
+    padding: 25px;
+    margin: 0 auto;
+    box-shadow: 0 0 0 8px rgba(255,255,255,.035), 0 16px 42px rgba(0,0,0,.16);
+  }
+
+  /* Two purposeful columns: Michelle's details on the left, experience on the right. */
+  .hero-meet-band {
+    padding: 30px 0 28px;
+  }
+  .hero-meet-inner {
+    width: calc(100% - 40px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(118px, .85fr);
+    column-gap: 18px;
+    row-gap: 16px;
+    align-items: center;
+  }
+  .hero-meet-copy {
+    grid-column: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 14px 0 0;
+    border-right: 1px solid rgba(24,63,53,.28);
+  }
+  .hero-meet-copy h2 {
+    font-size: clamp(1.65rem, 7.2vw, 2rem);
+    line-height: 1.08;
+    white-space: normal;
+    margin: 5px 0 3px;
+  }
+  .hero-meet-copy p { font-size: .72rem; }
+  .hero-meet-experience {
+    grid-column: 2;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    border: 0;
+    font-size: .86rem;
+    line-height: 1.35;
+  }
+  .hero-meet-icon { flex: 0 0 27px; width: 27px; height: 35px; }
+  .hero-meet-icon svg { width: 25px; height: 32px; }
+  .hero-meet-experience-text { font-size: .82rem; }
+  .hero-meet-summary {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+    padding: 14px 0 0;
+    border-top: 1px solid rgba(24,63,53,.22);
+    font-size: .96rem;
+    line-height: 1.55;
+    max-width: none;
+  }
+}
+
+/* Right-side hero emblem: champagne beige and muted gold with a soft, cohesive glow. */
+.hero-emblem-glass img {
+  filter: drop-shadow(0 0 8px rgba(244, 222, 181, .62))
+          drop-shadow(0 0 20px rgba(218, 177, 103, .34))
+          drop-shadow(0 0 34px rgba(244, 222, 181, .18));
+  opacity: 1;
+}
+
+
+/* Prominent high-resolution hero emblem */
+@media (min-width: 901px) {
+  .hero-emblem-glass { width: min(100%, 540px); }
+  .hero-emblem-glass img { max-width: 465px; }
+}
+@media (max-width: 900px) and (min-width: 681px) {
+  .hero-emblem-glass { width: min(100%, 430px); }
+  .hero-emblem-glass img { max-width: 370px; }
+}
+@media (max-width: 680px) {
+  .hero-emblem-glass { width: min(66vw, 275px); }
+  .hero-emblem-glass img { max-width: 100%; }
+}
+
+/* Enlarged botanical Still Waters emblem */
+@media (min-width: 901px) {
+  .hero-emblem-glass { width: min(100%, 590px); }
+  .hero-emblem-glass img { max-width: 510px; }
+}
+@media (max-width: 900px) and (min-width: 681px) {
+  .hero-emblem-glass { width: min(100%, 460px); }
+  .hero-emblem-glass img { max-width: 395px; }
+}
+@media (max-width: 680px) {
+  .hero-emblem-glass { width: min(72vw, 300px); }
+  .hero-emblem-glass img { max-width: 100%; }
+}
+
+/* Decorative waterfall emblem with the new delicate botanical circle. */
+.hero-emblem-glass {
+  aspect-ratio: 1 / 1;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid rgba(239, 218, 174, .72);
+  box-shadow: 0 0 0 8px rgba(239, 218, 174, .10),
+              0 0 24px rgba(239, 218, 174, .20),
+              0 22px 65px rgba(0, 0, 0, .18);
+}
+.hero-emblem-glass img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+}
+
+
+/* Simplified hero emblem: let the artwork's single fine gold circle be the frame. */
+.hero-emblem-glass {
+  border: 0 !important;
+  border-radius: 50%;
+  background: transparent !important;
+  box-shadow: 0 0 22px rgba(239,218,174,.10), 0 22px 65px rgba(0,0,0,.16) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.hero-emblem-glass img {
+  object-fit: cover;
+  filter: drop-shadow(0 0 5px rgba(244,222,181,.16)) !important;
+}
+
+/* Open champagne-gold botanical arc: no enclosing circle or circular panel. */
+.hero-emblem-glass {
+  position: relative;
+  width: min(100%, 470px) !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.hero-emblem-glass .hero-emblem-logo {
+  position: absolute;
+  z-index: 1;
+  width: 68% !important;
+  height: auto !important;
+  max-width: none !important;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: contain !important;
+  filter: drop-shadow(0 0 5px rgba(244,222,181,.28)) !important;
+  transition: filter .35s ease;
+}
+.hero-emblem-glass .hero-emblem-frame {
+  position: absolute;
+  z-index: 2;
+  inset: -7% -9% -7% -9%;
+  width: 118% !important;
+  height: 114% !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  pointer-events: auto;
+  filter: drop-shadow(0 0 4px rgba(244,222,181,.45))
+          drop-shadow(0 0 9px rgba(218,177,103,.22));
+  transition: filter .35s ease, opacity .35s ease;
+  opacity: .96;
+}
+.hero-emblem-glass:hover .hero-emblem-frame,
+.hero-emblem-glass:focus-within .hero-emblem-frame {
+  filter: brightness(1.22) drop-shadow(0 0 7px rgba(255,235,190,.95))
+          drop-shadow(0 0 18px rgba(235,190,112,.72))
+          drop-shadow(0 0 30px rgba(255,231,177,.42));
+  opacity: 1;
+}
+.hero-emblem-glass:hover .hero-emblem-logo {
+  filter: drop-shadow(0 0 8px rgba(244,222,181,.48)) !important;
+}
+@media (min-width: 901px) {
+  .hero-emblem-glass { width: min(100%, 470px) !important; }
+}
+@media (max-width: 900px) and (min-width: 681px) {
+  .hero-emblem-glass { width: min(100%, 350px) !important; }
+}
+@media (max-width: 680px) {
+  .hero-emblem-glass { width: min(68vw, 285px) !important; margin-inline: auto; }
+  .hero-emblem-glass .hero-emblem-logo { width: 67% !important; }
+  .hero-emblem-glass .hero-emblem-frame { inset: -7% -10% -7% -10%; width: 120% !important; height: 114% !important; }
+}
+
+
+/* Logo-matched champagne glow for the open botanical arc. */
+.hero-emblem-glass .hero-emblem-logo {
+  filter: drop-shadow(0 0 5px rgba(238, 217, 179, .30))
+          drop-shadow(0 0 11px rgba(226, 192, 135, .12)) !important;
+}
+.hero-emblem-glass .hero-emblem-frame {
+  filter: drop-shadow(0 0 4px rgba(238, 217, 179, .55))
+          drop-shadow(0 0 10px rgba(226, 192, 135, .25));
+}
+.hero-emblem-glass:hover .hero-emblem-frame,
+.hero-emblem-glass:focus-within .hero-emblem-frame {
+  filter: brightness(1.18)
+          drop-shadow(0 0 7px rgba(248, 232, 204, .98))
+          drop-shadow(0 0 17px rgba(226, 192, 135, .78))
+          drop-shadow(0 0 29px rgba(238, 217, 179, .46));
+}
+.hero-emblem-glass:hover .hero-emblem-logo,
+.hero-emblem-glass:focus-within .hero-emblem-logo {
+  filter: drop-shadow(0 0 8px rgba(238, 217, 179, .56))
+          drop-shadow(0 0 15px rgba(226, 192, 135, .24)) !important;
+}
+
+/* Final emblem refinement: slightly smaller logo, with a clearer hover glow on the open arc. */
+.hero-emblem-glass .hero-emblem-logo {
+  width: 56% !important;
+  filter: drop-shadow(0 0 4px rgba(238, 217, 179, .26))
+          drop-shadow(0 0 8px rgba(226, 192, 135, .10)) !important;
+}
+.hero-emblem-glass .hero-emblem-frame {
+  filter: drop-shadow(0 0 3px rgba(238, 217, 179, .38))
+          drop-shadow(0 0 7px rgba(226, 192, 135, .16));
+  transition: filter .35s ease, opacity .35s ease;
+}
+.hero-emblem-glass:hover .hero-emblem-frame,
+.hero-emblem-glass:focus-within .hero-emblem-frame {
+  filter: brightness(1.3)
+          drop-shadow(0 0 8px rgba(255, 239, 211, 1))
+          drop-shadow(0 0 20px rgba(231, 194, 133, .92))
+          drop-shadow(0 0 34px rgba(238, 217, 179, .62));
+  opacity: 1;
+}
+.hero-emblem-glass:hover .hero-emblem-logo,
+.hero-emblem-glass:focus-within .hero-emblem-logo {
+  filter: drop-shadow(0 0 7px rgba(238, 217, 179, .48))
+          drop-shadow(0 0 13px rgba(226, 192, 135, .22)) !important;
+}
+@media (max-width: 680px) {
+  .hero-emblem-glass .hero-emblem-logo { width: 56% !important; }
+}
+
+/* Visibility refinement: clearer champagne wordmark and a continuous glow tracing the botanical arc. */
+.hero-emblem-glass .hero-emblem-logo {
+  opacity: 1 !important;
+  filter: brightness(1.28) contrast(1.12)
+          drop-shadow(0 0 2px rgba(255, 244, 220, .95))
+          drop-shadow(0 0 8px rgba(244, 220, 177, .72))
+          drop-shadow(0 0 16px rgba(222, 181, 111, .38)) !important;
+}
+.hero-emblem-glass .hero-emblem-frame {
+  opacity: 1 !important;
+  filter: brightness(1.18)
+          drop-shadow(0 0 2px rgba(255, 246, 226, 1))
+          drop-shadow(0 0 7px rgba(246, 224, 187, .95))
+          drop-shadow(0 0 15px rgba(229, 190, 129, .72))
+          drop-shadow(0 0 26px rgba(229, 190, 129, .42));
+  transition: filter .35s ease, opacity .35s ease;
+}
+.hero-emblem-glass:hover .hero-emblem-frame,
+.hero-emblem-glass:focus-within .hero-emblem-frame {
+  filter: brightness(1.32)
+          drop-shadow(0 0 3px rgba(255, 250, 235, 1))
+          drop-shadow(0 0 10px rgba(255, 235, 197, 1))
+          drop-shadow(0 0 22px rgba(235, 194, 130, .98))
+          drop-shadow(0 0 38px rgba(235, 194, 130, .70));
+}
+.hero-emblem-glass:hover .hero-emblem-logo,
+.hero-emblem-glass:focus-within .hero-emblem-logo {
+  filter: brightness(1.38) contrast(1.14)
+          drop-shadow(0 0 3px rgba(255, 248, 231, 1))
+          drop-shadow(0 0 10px rgba(246, 224, 187, .95))
+          drop-shadow(0 0 19px rgba(229, 190, 129, .62)) !important;
+}
+
+/* Latest positioning adjustment: bring the circular hero emblem slightly left and upward. */
+@media (min-width: 901px) {
+  .hero-emblem-wrap {
+    transform: translate(-34px, -22px);
+  }
+}
+@media (max-width: 900px) and (min-width: 681px) {
+  .hero-emblem-wrap {
+    transform: translate(-14px, -12px);
+  }
+}
+
+/* Final desktop composition: compact hero, visible introduction strip, and restrained emblem. */
+.site-nav .nav-inner {
+  border-radius: 12px;
+}
+@media (min-width: 901px) {
+  .hero {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  .hero-layout-two {
+    padding-top: 112px !important;
+    padding-bottom: 38px !important;
+  }
+  .hero-layout-inner {
+    gap: clamp(24px, 3.5vw, 58px) !important;
+    align-items: center;
+  }
+  .hero-copy {
+    padding: clamp(22px, 2.4vw, 34px) !important;
+  }
+  .hero-location {
+    margin-bottom: 17px !important;
+    font-size: .64rem !important;
+  }
+  .hero-copy h1 {
+    font-size: clamp(3.2rem, 5.2vw, 5.35rem) !important;
+    line-height: .88 !important;
+    margin-bottom: 12px !important;
+  }
+  .hero-copy .hero-tagline {
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem) !important;
+    margin-bottom: 20px !important;
+  }
+  .hero-copy .hero-supporting-line {
+    margin: -4px 0 17px !important;
+    font-size: .84rem !important;
+    line-height: 1.45 !important;
+  }
+  .hero-principles {
+    margin-bottom: 20px !important;
+    padding: 12px 0 !important;
+  }
+  .hero-principle {
+    min-height: 76px !important;
+    gap: 5px !important;
+    font-size: .72rem !important;
+  }
+  .principle-icon { font-size: 1.8rem !important; }
+  .hero-layout-actions { gap: 10px !important; }
+  .hero-layout-actions .hero-layout-button {
+    min-height: 48px !important;
+    padding: 11px 16px !important;
+    font-size: .7rem !important;
+  }
+  .hero-emblem-wrap {
+    transform: translate(-66px, -25px) !important;
+  }
+  .hero-meet-band {
+    padding: 24px 0 30px !important;
+  }
+  .hero-meet-inner { min-height: 145px; }
+}
+
+/* Remove the emblem glow while retaining the fine champagne arc and clean logo artwork. */
+.hero-emblem-glass .hero-emblem-logo,
+.hero-emblem-glass .hero-emblem-frame,
+.hero-emblem-glass:hover .hero-emblem-logo,
+.hero-emblem-glass:hover .hero-emblem-frame,
+.hero-emblem-glass:focus-within .hero-emblem-logo,
+.hero-emblem-glass:focus-within .hero-emblem-frame {
+  filter: none !important;
+}
+.hero-emblem-glass {
+  box-shadow: none !important;
+}
+
+
+/* Latest hero refinement: smaller emblem, more compact first-screen composition. */
+.site-nav .nav-inner { border-radius: 14px !important; }
+.hero-area-label {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #e9b45d;
+  font-family: var(--sans);
+  font-size: .68em;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+@media (min-width: 901px) {
+  .hero-layout-two { padding-top: 96px !important; padding-bottom: 16px !important; }
+  .hero-copy { padding: 18px 26px !important; }
+  .hero-copy h1 { font-size: clamp(3.35rem, 4.8vw, 4.8rem) !important; line-height: .9 !important; margin-bottom: 9px !important; }
+  .hero-copy .hero-tagline { font-size: clamp(1.35rem, 1.95vw, 1.8rem) !important; margin-bottom: 12px !important; }
+  .hero-copy .hero-supporting-line { font-size: .96rem !important; line-height: 1.42 !important; margin: 0 0 10px !important; max-width: 650px; }
+  .hero-area-label { font-size: .66em; margin-bottom: 3px; }
+  .hero-principles { margin-bottom: 12px !important; padding: 8px 0 !important; }
+  .hero-principle { min-height: 65px !important; font-size: .74rem !important; }
+  .hero-layout-actions .hero-layout-button { min-height: 44px !important; padding: 9px 14px !important; font-size: .72rem !important; }
+  .hero-emblem-wrap { transform: translate(-78px, -20px) !important; }
+  .hero-emblem-glass .hero-emblem-logo { width: 48% !important; max-width: 330px !important; }
+  .hero-meet-band { padding: 14px 0 18px !important; }
+  .hero-meet-inner { min-height: 118px !important; }
+}
+
+
+/* Final requested refinement: smaller, further-left emblem and a compact first-screen hero. */
+@media (min-width: 901px) {
+  .hero-layout-two {
+    padding-top: 86px !important;
+    padding-bottom: 8px !important;
+  }
+  .hero-layout-inner {
+    grid-template-columns: minmax(0, 1.18fr) minmax(260px, .72fr) !important;
+    gap: clamp(16px, 2.2vw, 34px) !important;
+    align-items: center !important;
+  }
+  .hero-copy {
+    padding: 14px 24px !important;
+  }
+  .hero-copy h1 {
+    font-size: clamp(3.55rem, 5vw, 5.05rem) !important;
+    line-height: .88 !important;
+    margin-bottom: 10px !important;
+  }
+  .hero-copy .hero-tagline {
+    font-size: clamp(1.45rem, 2vw, 1.85rem) !important;
+    margin-bottom: 10px !important;
+  }
+  .hero-copy .hero-supporting-line {
+    font-size: 1rem !important;
+    line-height: 1.38 !important;
+    margin: 0 0 8px !important;
+  }
+  .hero-principles {
+    margin-bottom: 9px !important;
+    padding: 6px 0 !important;
+  }
+  .hero-principle {
+    min-height: 58px !important;
+    font-size: .74rem !important;
+  }
+  .hero-layout-actions { gap: 9px !important; }
+  .hero-layout-actions .hero-layout-button {
+    min-height: 42px !important;
+    padding: 8px 12px !important;
+    font-size: .69rem !important;
+  }
+  .hero-emblem-wrap {
+    transform: translate(-112px, -18px) !important;
+  }
+  .hero-emblem-glass {
+    width: min(100%, 365px) !important;
+  }
+  .hero-emblem-glass .hero-emblem-logo {
+    width: 37% !important;
+    max-width: 250px !important;
+  }
+  .hero-meet-band {
+    padding: 10px 0 12px !important;
+  }
+  .hero-meet-inner {
+    min-height: 100px !important;
+  }
+}
+
+@media (max-height: 850px) and (min-width: 901px) {
+  .hero-layout-two { padding-top: 78px !important; padding-bottom: 4px !important; }
+  .hero-copy { padding-top: 10px !important; padding-bottom: 10px !important; }
+  .hero-copy h1 { font-size: clamp(3.35rem, 4.65vw, 4.7rem) !important; }
+  .hero-meet-band { padding-top: 8px !important; padding-bottom: 9px !important; }
+  .hero-meet-inner { min-height: 92px !important; }
+}
+
+/* Ensure all three hero actions are clearly visible and easy to distinguish. */
+.hero-layout-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-top: 12px !important;
+  position: relative !important;
+  z-index: 5 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.hero-layout-actions .hero-layout-button {
+  display: inline-flex !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  border-radius: 7px !important;
+  font-size: clamp(.66rem, .78vw, .76rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.22) !important;
+}
+.hero-layout-actions .hero-layout-button:nth-child(1),
+.hero-layout-actions .hero-layout-button:nth-child(2) {
+  color: #fffaf0 !important;
+  background: #174b3b !important;
+  border: 1px solid #f1d7a1 !important;
+}
+.hero-layout-actions .hero-layout-button:nth-child(3) {
+  color: #173e31 !important;
+  background: #f0c36f !important;
+  border: 1px solid #ffe0a3 !important;
+  font-weight: 800 !important;
+}
+@media (max-width: 900px) {
+  .hero-layout-actions {
+    flex-wrap: wrap !important;
+  }
+  .hero-layout-actions .hero-layout-button {
+    flex: 1 1 100% !important;
+    min-height: 48px !important;
+    font-size: .78rem !important;
+  }
+}
+
+/* Give the hero an additional ~2 cm of vertical room so the CTA row clears
+   the Meet Michelle transition, while keeping Michelle's details visually
+   lifted into the hero's lower edge. */
+@media (min-width: 901px) {
+  .hero-layout-two {
+    padding-bottom: 84px !important;
+  }
+  .hero-meet-band {
+    padding-top: 2px !important;
+    padding-bottom: 12px !important;
+  }
+  .hero-meet-inner {
+    transform: translateY(-14px) !important;
+  }
+}
+
+@media (max-height: 850px) and (min-width: 901px) {
+  .hero-layout-two {
+    padding-bottom: 80px !important;
+  }
+  .hero-meet-band {
+    padding-top: 0 !important;
+    padding-bottom: 10px !important;
+  }
+  .hero-meet-inner {
+    transform: translateY(-16px) !important;
+  }
+}
+
+/* Latest refinement: lift Michelle's name/title and give the centre logo
+   a little more presence while tightening the botanical arc. */
+.hero-meet-copy {
+  transform: translateY(-12px) !important;
+}
+.hero-emblem-glass .hero-emblem-frame {
+  inset: -3% -4% -3% -4% !important;
+  width: 106% !important;
+  height: 106% !important;
+}
+@media (min-width: 901px) {
+  .hero-emblem-glass .hero-emblem-logo {
+    width: 45% !important;
+    max-width: 300px !important;
+  }
+}
+@media (max-width: 900px) {
+  .hero-emblem-glass .hero-emblem-logo {
+    width: 72% !important;
+  }
+  .hero-emblem-glass .hero-emblem-frame {
+    inset: -3% -4% -3% -4% !important;
+    width: 106% !important;
+    height: 106% !important;
+  }
+}
+
+
+/* Final requested hero and Meet Michelle refinements. */
+.hero-meet-copy {
+  transform: translateY(-20px) !important;
+}
+.hero-emblem-glass .hero-emblem-logo {
+  width: 50% !important;
+  max-width: 330px !important;
+}
+.hero-emblem-glass .hero-emblem-frame {
+  width: 94% !important;
+  height: 94% !important;
+  inset: 3% !important;
+}
+@media (max-width: 900px) {
+  .hero-meet-copy { transform: translateY(-12px) !important; }
+  .hero-emblem-glass .hero-emblem-logo { width: 76% !important; max-width: 250px !important; }
+  .hero-emblem-glass .hero-emblem-frame { width: 94% !important; height: 94% !important; inset: 3% !important; }
+}
+
+/* Final visual spacing and emblem adjustment requested 19 Dec 2026. */
+@media (min-width: 901px) {
+  .hero-copy {
+    padding-top: 38px !important;
+  }
+  .hero-emblem-wrap {
+    transform: translate(-112px, 58px) !important;
+  }
+  .hero-emblem-glass .hero-emblem-frame {
+    width: 80% !important;
+    height: 80% !important;
+    inset: 10% !important;
+  }
+}
+@media (max-width: 900px) {
+  .hero-copy h1 {
+    margin-top: 20px !important;
+  }
+  .hero-emblem-wrap {
+    transform: translateY(24px) !important;
+  }
+  .hero-emblem-glass .hero-emblem-frame {
+    width: 82% !important;
+    height: 82% !important;
+    inset: 9% !important;
+  }
+}
+
+/* Replace the layered circle and logo with the supplied complete emblem.
+   The source artwork has been converted to a transparent PNG. */
+.hero-emblem-wrap {
+  width: min(100%, 550px) !important;
+}
+.hero-emblem-glass {
+  width: 100% !important;
+  max-width: 550px !important;
+  aspect-ratio: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.hero-emblem-glass .hero-emblem-complete {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+@media (min-width: 901px) {
+  .hero-emblem-wrap { width: min(100%, 550px) !important; }
+  .hero-emblem-glass { max-width: 550px !important; }
+}
+@media (max-width: 900px) {
+  .hero-emblem-wrap { width: min(82vw, 390px) !important; }
+  .hero-emblem-glass { width: 100% !important; max-width: 390px !important; }
+}
+
+/* Latest refinement: make the complete emblem more defined while keeping it more compact. */
+.hero-emblem-wrap {
+  width: min(100%, 455px) !important;
+  filter: drop-shadow(0 10px 24px rgba(229, 194, 145, 0.24));
+}
+.hero-emblem-glass {
+  max-width: 455px !important;
+}
+.hero-emblem-glass .hero-emblem-complete {
+  filter: brightness(1.08) contrast(1.08) drop-shadow(0 3px 9px rgba(24, 35, 26, 0.18)) !important;
+}
+@media (min-width: 901px) {
+  .hero-emblem-wrap { width: min(100%, 455px) !important; }
+  .hero-emblem-glass { max-width: 455px !important; }
+}
+@media (max-width: 900px) {
+  .hero-emblem-wrap { width: min(78vw, 340px) !important; }
+  .hero-emblem-glass { width: 100% !important; max-width: 340px !important; }
+}
+
+/* A calm sage backdrop gives the How we can help section a distinct chapter. */
+.support {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 38%),
+    radial-gradient(ellipse at 92% 82%, rgba(205,218,202,.58) 0%, rgba(205,218,202,0) 42%),
+    linear-gradient(135deg, #e9eee6 0%, #e2e9df 48%, #edf0e8 100%) !important;
+  border-top: 1px solid rgba(49, 91, 75, .10);
+  border-bottom: 1px solid rgba(49, 91, 75, .10);
+}
+.support::before {
+  right: -235px;
+  top: 80px;
+  width: 590px;
+  height: 590px;
+  border-color: rgba(49, 91, 75, .13);
+  box-shadow: 0 0 0 34px rgba(49, 91, 75, .035), 0 0 0 76px rgba(49, 91, 75, .022), 0 0 0 122px rgba(49, 91, 75, .014);
 }
