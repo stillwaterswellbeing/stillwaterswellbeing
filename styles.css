@@ -4429,3 +4429,19 @@ html {
 .hero-emblem-glass .hero-emblem-complete {
   filter: brightness(1.22) contrast(1.12) saturate(.82) !important;
 }
+
+
+/* Remove all hover effects from the hero logo */
+.hero-emblem-wrap,
+.hero-emblem-glass,
+.hero-emblem-glass img,
+.hero-emblem-glass:hover,
+.hero-emblem-glass:hover img,
+.hero-emblem-glass:focus-within,
+.hero-emblem-glass:focus-within img {
+  filter: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+}
