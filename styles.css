@@ -4517,3 +4517,171 @@ html {
   animation: none !important;
 }
 
+
+/* MOBILE HERO — tighter logo spacing */
+@media (max-width: 680px) {
+
+  .hero-layout-two {
+    padding-top: 48px !important;
+  }
+
+  .hero-emblem-wrap {
+    padding: 0 !important;
+    margin: 0 auto 0 !important;
+  }
+
+  .hero-emblem-glass {
+    margin: 0 auto !important;
+  }
+
+  .hero-copy {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+}
+
+/* ==========================================
+   MOBILE HERO — SIDE-BY-SIDE LARGE LOGO
+   ========================================== */
+
+@media (max-width: 680px) {
+
+  .hero-layout-two {
+    position: relative !important;
+    padding-top: 78px !important;
+    padding-bottom: 35px !important;
+  }
+
+  .hero-layout-inner {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* Large logo on the right */
+  .hero-emblem-wrap {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+
+    width: 250px !important;
+    height: 250px !important;
+    min-width: 250px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 2 !important;
+  }
+
+  .hero-emblem-glass,
+  .hero-emblem-frame,
+  .hero-emblem-complete {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .hero-emblem-glass {
+    position: relative !important;
+    width: 250px !important;
+    height: 250px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .hero-emblem-logo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  /* Keep the heading to the left of the logo */
+  .hero-copy {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  .hero-copy > :first-child,
+  .hero-copy > :nth-child(2) {
+    max-width: calc(100% - 165px) !important;
+  }
+
+  /* Restore supporting description to full width */
+  .hero-copy > :nth-child(n+3) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+}
+
+/* ==========================================
+   MEET SECTION — RESTORE ORIGINAL WAVE
+   AND CONTAIN THE NEON GLOW
+   ========================================== */
+
+.hero-meet-band {
+  overflow: visible !important;
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+/* Preserve the original cream wave */
+.hero-meet-band::before {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  top: -68px !important;
+  height: 70px !important;
+  background-size: 100% 100% !important;
+  filter: none !important;
+}
+
+/* Keep the neon line separate and slightly inset */
+.hero-meet-band::after {
+  left: 12px !important;
+  right: 12px !important;
+  width: auto !important;
+  top: -68px !important;
+  height: 70px !important;
+
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+
+  filter:
+    drop-shadow(0 0 3px rgba(224, 244, 193, .95))
+    drop-shadow(0 0 8px rgba(113, 173, 111, .72)) !important;
+
+  pointer-events: none !important;
+}
+
+/* Extend mobile hero and remove the gap before Meet Michelle */
+@media (max-width: 680px) {
+
+  .hero-layout-two {
+    padding-bottom: 65px !important;
+  }
+
+  .hero-meet-band {
+    margin-top: 0 !important;
+  }
+
+}
