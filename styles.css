@@ -4430,17 +4430,88 @@ html {
   filter: brightness(1.22) contrast(1.12) saturate(.82) !important;
 }
 
+/* =========================================================
+   FINAL USER REQUEST — 19 DEC 2026
+   How we can help: use the existing botanical background asset.
+   Hero emblem: preserve its existing position and appearance,
+   but disable all hover/focus visual changes and transitions.
+   ========================================================= */
 
-/* Remove all hover effects from the hero logo */
+/* How we can help — botanical image background with subtle circular detailing. */
+.support {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(210, 229, 207, 0.12), rgba(210, 229, 207, 0.12)),
+    url("assets/how-we-can-help-botanical-hd.webp") center center / cover no-repeat !important;
+  border-top: 1px solid rgba(49, 91, 75, 0.10);
+  border-bottom: 1px solid rgba(49, 91, 75, 0.10);
+}
+
+/* Delicate concentric botanical circles — positioned behind section content. */
+.support::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 590px;
+  height: 590px;
+  right: -235px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(248, 247, 225, 0.48);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 34px rgba(248, 247, 225, 0.10),
+    0 0 0 76px rgba(248, 247, 225, 0.075),
+    0 0 0 122px rgba(248, 247, 225, 0.05);
+  pointer-events: none;
+}
+
+.support-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 680px) {
+  .support {
+    background-position: 58% center !important;
+  }
+  .support::before {
+    width: 390px;
+    height: 390px;
+    right: -235px;
+  }
+}
+
+/* Hero logo — no hover, focus, glow, scaling or transition effects.
+   Do not change transform/position here: the original desktop and
+   mobile positioning rules above remain in control. */
 .hero-emblem-wrap,
 .hero-emblem-glass,
-.hero-emblem-glass img,
+.hero-emblem-glass .hero-emblem-complete {
+  transition: none !important;
+  animation: none !important;
+}
+
+.hero-emblem-wrap:hover,
+.hero-emblem-wrap:focus,
+.hero-emblem-wrap:focus-within,
 .hero-emblem-glass:hover,
-.hero-emblem-glass:hover img,
-.hero-emblem-glass:focus-within,
-.hero-emblem-glass:focus-within img {
+.hero-emblem-glass:focus,
+.hero-emblem-glass:focus-within {
   filter: none !important;
-  transform: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.hero-emblem-glass:hover .hero-emblem-complete,
+.hero-emblem-glass:focus .hero-emblem-complete,
+.hero-emblem-glass:focus-within .hero-emblem-complete {
+  /* Match the normal, non-hover artwork exactly. */
+  filter: brightness(1.22) contrast(1.12) saturate(.82) !important;
+  opacity: 1 !important;
   box-shadow: none !important;
   transition: none !important;
   animation: none !important;
