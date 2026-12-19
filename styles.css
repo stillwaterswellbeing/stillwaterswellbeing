@@ -4831,3 +4831,11 @@ html {
     letter-spacing: .09em !important;
   }
 }
+
+
+/* MOBILE — move navigation logo slightly right */
+@media screen and (max-width: 680px) {
+  .site-nav .brand {
+    transform: translateX(10px) !important;
+  }
+}
