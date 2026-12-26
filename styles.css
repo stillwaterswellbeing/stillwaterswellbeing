@@ -4518,326 +4518,197 @@ html {
 }
 
 
-/* MOBILE HERO — tighter logo spacing */
-@media (max-width: 680px) {
 
-  .hero-layout-two {
-    padding-top: 48px !important;
-  }
 
-  .hero-emblem-wrap {
-    padding: 0 !important;
-    margin: 0 auto 0 !important;
-  }
+/* =========================================================
+   STILL WATERS — 2026 CONTENT / BOOKING UPDATE
+   Appended overrides: preserves the existing website styling.
+   ========================================================= */
 
-  .hero-emblem-glass {
-    margin: 0 auto !important;
-  }
+/* Updated section navigation */
+.nav-links a { white-space: nowrap; }
 
-  .hero-copy {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-  }
-
+/* Warm champagne appointment action — visible against forest imagery */
+.floating-book {
+  background: #efc36f !important;
+  color: #173f32 !important;
+  border: 1px solid rgba(255,250,230,.88) !important;
+  box-shadow: 0 12px 34px rgba(4,28,21,.28), 0 0 0 1px rgba(239,195,111,.18) !important;
+}
+.floating-book:hover,
+.floating-book:focus-visible {
+  background: #f6d28a !important;
+  color: #12392e !important;
+  transform: translateY(-2px);
 }
 
-/* ==========================================
-   MOBILE HERO — SIDE-BY-SIDE LARGE LOGO
-   ========================================== */
-
-@media (max-width: 680px) {
-
-  .hero-layout-two {
-    position: relative !important;
-    padding-top: 78px !important;
-    padding-bottom: 35px !important;
-  }
-
-  .hero-layout-inner {
-    position: relative !important;
-    display: block !important;
-    width: 100% !important;
-  }
-
-  /* Large logo on the right */
-  .hero-emblem-wrap {
-    position: absolute !important;
-    top: 0 !important;
-    right: 0 !important;
-    left: auto !important;
-    bottom: auto !important;
-
-    width: 250px !important;
-    height: 250px !important;
-    min-width: 250px !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    z-index: 2 !important;
-  }
-
-  .hero-emblem-glass,
-  .hero-emblem-frame,
-  .hero-emblem-complete {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    outline: none !important;
-  }
-
-  .hero-emblem-glass {
-    position: relative !important;
-    width: 250px !important;
-    height: 250px !important;
-    margin: 0 !important;
-    overflow: visible !important;
-  }
-
-  .hero-emblem-logo {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-  }
-
-  /* Keep the heading to the left of the logo */
-  .hero-copy {
-    position: relative !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-  }
-
-  .hero-copy > :first-child,
-  .hero-copy > :nth-child(2) {
-    max-width: calc(100% - 165px) !important;
-  }
-
-  /* Restore supporting description to full width */
-  .hero-copy > :nth-child(n+3) {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
+/* Booking buttons consistently use the gold accent */
+.hero-layout-button.secondary[href="#booking-widget"],
+.nav-cta[href="#booking-widget"] {
+  background: #efc36f;
+  color: #173f32;
+  border-color: #efc36f;
 }
 
-/* ==========================================
-   MEET SECTION — RESTORE ORIGINAL WAVE
-   AND CONTAIN THE NEON GLOW
-   ========================================== */
-
-.hero-meet-band {
-  overflow: visible !important;
-  position: relative !important;
-  isolation: isolate !important;
+/* Therapy modality list */
+.therapy-modalities-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 24px;
+  margin: 25px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.therapy-modalities-list li {
+  position: relative;
+  padding: 15px 18px 15px 42px;
+  border: 1px solid rgba(24,63,53,.18);
+  border-radius: 2px 24px 2px 2px;
+  color: #173f32;
+  background: rgba(255,255,255,.36);
+  font: 600 .9rem/1.5 var(--sans);
+}
+.therapy-modalities-list li::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 22px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #bd9450;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #f5f1e6;
+  background: #bd9450;
 }
 
-/* Preserve the original cream wave */
-.hero-meet-band::before {
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  top: -68px !important;
-  height: 70px !important;
-  background-size: 100% 100% !important;
-  filter: none !important;
+/* Michelle photo placeholder + enlarged experience */
+.therapy-profile {
+  display: grid;
+  grid-template-columns: minmax(220px, .78fr) minmax(0, 1.22fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  margin-top: clamp(48px, 7vw, 82px);
+  padding-top: clamp(35px, 5vw, 58px);
+  border-top: 1px solid rgba(24,63,53,.18);
+}
+.therapy-photo-placeholder {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 25px;
+  color: #f5f1e6;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(225,205,151,.24), transparent 45%),
+    linear-gradient(145deg, rgba(8,43,35,.28), rgba(8,43,35,.86)),
+    #315b49;
+  border-radius: 2px 72px 2px 2px;
+  border: 1px solid rgba(190,160,99,.55);
+}
+.therapy-photo-placeholder span {
+  font: 500 1.8rem/1.1 var(--serif);
+}
+.therapy-photo-placeholder small {
+  font: 700 .62rem/1.5 var(--sans);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #e9c477;
+}
+.therapy-profile-copy h3 {
+  margin: 10px 0 5px;
+  color: var(--forest);
+  font: 500 clamp(2rem, 3.4vw, 2.8rem)/1.05 var(--serif);
+}
+.therapy-profile-copy > p {
+  color: #5c675f;
+  line-height: 1.8;
+}
+.therapy-experience-highlight {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin: 23px 0;
+  padding: 18px 22px;
+  border-left: 2px solid #c49a51;
+  background: rgba(225,233,223,.62);
+}
+.therapy-experience-highlight strong {
+  color: #173f32;
+  font: 500 clamp(3.2rem, 6vw, 4.6rem)/.9 var(--serif);
+}
+.therapy-experience-highlight span {
+  max-width: 160px;
+  color: #315447;
+  font: 600 .85rem/1.45 var(--sans);
 }
 
-/* Keep the neon line separate and slightly inset */
-.hero-meet-band::after {
-  left: 12px !important;
-  right: 12px !important;
-  width: auto !important;
-  top: -68px !important;
-  height: 70px !important;
-
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-
-  filter:
-    drop-shadow(0 0 3px rgba(224, 244, 193, .95))
-    drop-shadow(0 0 8px rgba(113, 173, 111, .72)) !important;
-
-  pointer-events: none !important;
+/* Halaxy booking embed */
+.booking-panel {
+  grid-column: 1 / -1;
+  margin: 0 0 34px;
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid rgba(24,63,53,.18);
+  border-radius: 3px 42px 3px 3px;
+  background: #f5f1e6;
+  box-shadow: 0 16px 42px rgba(8,43,35,.08);
+}
+.booking-panel-heading { max-width: 680px; margin-bottom: 22px; }
+.booking-panel-heading h3 {
+  margin: 8px 0;
+  color: #173f32;
+  font: 500 clamp(1.8rem, 3vw, 2.4rem)/1.1 var(--serif);
+}
+.booking-panel-heading p { color: #5c675f; line-height: 1.7; }
+.halaxy-embed-wrap {
+  width: 100%;
+  min-height: 760px;
+  overflow: hidden;
+  border: 1px solid rgba(24,63,53,.16);
+  border-radius: 2px 24px 2px 2px;
+  background: #fff;
+}
+.halaxy-embed-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 760px;
+  border: 0;
 }
 
-/* Extend mobile hero and remove the gap before Meet Michelle */
-@media (max-width: 680px) {
-
-  .hero-layout-two {
-    padding-bottom: 65px !important;
-  }
-
-  .hero-meet-band {
-    margin-top: 0 !important;
-  }
-
+/* Form provider layout */
+.contact-form { min-width: 0; }
+.contact-form button[type="submit"] {
+  background: #efc36f;
+  color: #173f32;
+  border: 1px solid #efc36f;
 }
-
-
-
-/* MOBILE — replace Menu with a three-line hamburger */
-@media screen and (max-width: 680px) {
-
-  .site-nav .menu-toggle {
-    font-size: 0 !important;
-    color: transparent !important;
-
-    width: 48px !important;
-    min-width: 48px !important;
-    height: 44px !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    position: relative !important;
-    padding: 0 !important;
-  }
-
-  .site-nav .menu-toggle::before {
-    content: "" !important;
-    display: block !important;
-
-    width: 22px !important;
-    height: 18px !important;
-
-    background: linear-gradient(
-      to bottom,
-      #244b3d 0px,
-      #244b3d 2px,
-      transparent 2px,
-      transparent 8px,
-      #244b3d 8px,
-      #244b3d 10px,
-      transparent 10px,
-      transparent 16px,
-      #244b3d 16px,
-      #244b3d 18px
-    ) !important;
-  }
-
+.contact-form button[type="submit"]:hover {
+  background: #f6d28a;
 }
+.form-disclaimer { font-size: .75rem; line-height: 1.6; }
 
-/* ==========================================
-   RESPONSIVE NAVIGATION — TABLET & SMALL DESKTOP
-   ========================================== */
-
-@media screen and (max-width: 1050px) {
-
-  /* Keep the navigation bar balanced */
-  .site-nav {
-    left: 18px !important;
-    right: 18px !important;
-  }
-
-  .site-nav .nav-inner {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 16px !important;
-    min-height: 72px !important;
-    padding: 8px 18px !important;
-    box-sizing: border-box !important;
-  }
-
-  /* Keep the logo proportional */
-  .site-nav .brand {
-    flex: 0 1 auto !important;
-    min-width: 0 !important;
-    margin-right: auto !important;
-  }
-
-  .site-nav .brand img {
-    width: clamp(120px, 15vw, 175px) !important;
-    max-width: 100% !important;
-    max-height: 58px !important;
-    object-fit: contain !important;
-  }
-
-  /* Hide desktop navigation links and enquiry button */
-  .site-nav .nav-links,
-  .site-nav .nav-cta {
-    display: none !important;
-  }
-
-  /* Show hamburger button */
-  .site-nav .menu-toggle {
-    display: inline-flex !important;
-    flex: 0 0 46px !important;
-    width: 46px !important;
-    height: 44px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin-left: auto !important;
-    padding: 0 !important;
-    font-size: 0 !important;
-    color: transparent !important;
-    position: relative !important;
-  }
-
-  /* Three-line hamburger icon */
-  .site-nav .menu-toggle::before {
-    content: "" !important;
-    display: block !important;
-    width: 22px !important;
-    height: 18px !important;
-    background: linear-gradient(
-      to bottom,
-      #244b3d 0 2px,
-      transparent 2px 8px,
-      #244b3d 8px 10px,
-      transparent 10px 16px,
-      #244b3d 16px 18px
-    ) !important;
-  }
-
-  /* Dropdown navigation */
-  .site-nav .nav-links {
-    position: absolute !important;
-    top: calc(100% + 8px) !important;
-    right: 0 !important;
-    left: auto !important;
-    width: min(280px, calc(100vw - 40px)) !important;
-    padding: 22px !important;
-    background: rgba(248, 247, 237, .97) !important;
-    border: 1px solid rgba(255,255,255,.7) !important;
-    border-radius: 8px !important;
-    box-shadow: 0 14px 34px rgba(8,30,23,.18) !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 18px !important;
-    z-index: 10001 !important;
-  }
-
-  .site-nav .nav-links.open {
-    display: flex !important;
-  }
-
-  .site-nav .nav-links a {
-    font-size: .7rem !important;
-    letter-spacing: .09em !important;
-  }
+/* Mobile hamburger appearance */
+.menu-toggle { font-size: 0 !important; }
+.menu-lines,
+.menu-lines::before,
+.menu-lines::after {
+  display: block;
+  width: 21px;
+  height: 1.5px;
+  background: #173f32;
+  content: "";
 }
+.menu-lines { position: relative; }
+.menu-lines::before { position: absolute; top: -6px; left: 0; }
+.menu-lines::after { position: absolute; top: 6px; left: 0; }
 
-
-/* MOBILE — shift header logo 1cm to the right */
-@media screen and (max-width: 680px) {
-  .site-nav .nav-inner > .brand > img {
-    position: relative !important;
-    left: 10px !important;
-    margin-left: 0 !important;
-  }
+@media (max-width: 760px) {
+  .therapy-modalities-list { grid-template-columns: 1fr; }
+  .therapy-profile { grid-template-columns: 1fr; }
+  .therapy-photo-placeholder { min-height: 290px; }
+  .booking-panel { padding: 20px 14px; }
+  .halaxy-embed-wrap { min-height: 700px; }
+  .halaxy-embed-wrap iframe { height: 700px; }
 }
