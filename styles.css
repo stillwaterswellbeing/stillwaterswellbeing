@@ -4712,3 +4712,396 @@ html {
   .halaxy-embed-wrap { min-height: 700px; }
   .halaxy-embed-wrap iframe { height: 700px; }
 }
+
+
+
+/* =========================================================
+   BOOKING + ENQUIRY AS DISTINCT PAGES
+   ========================================================= */
+.appointments-page {
+  padding-top: clamp(70px, 8vw, 112px);
+  padding-bottom: clamp(70px, 8vw, 112px);
+  background: #f5f1e6;
+}
+.appointments-intro {
+  max-width: 850px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+.appointments-intro h2 {
+  margin: 10px 0 14px;
+  color: #173f32;
+  font: 500 clamp(2.5rem, 5vw, 4.2rem)/.98 var(--serif);
+}
+.appointments-intro p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #5c675f;
+  font: 400 1rem/1.8 var(--sans);
+}
+.appointments-page .booking-panel {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px);
+  background: #fffdf7;
+  border: 1px solid rgba(24,63,53,.2);
+  border-radius: 3px 42px 3px 3px;
+  box-shadow: 0 18px 54px rgba(8,43,35,.1);
+}
+.appointments-page .booking-panel-heading {
+  max-width: 780px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+.appointments-page .halaxy-embed-wrap {
+  width: 100%;
+  min-height: 1050px;
+  height: 1050px;
+  overflow: visible;
+  background: #fff;
+  border: 1px solid rgba(24,63,53,.14);
+  border-radius: 4px;
+}
+.appointments-page .halaxy-embed-wrap iframe {
+  display: block;
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 1050px !important;
+  min-height: 1050px !important;
+  border: 0 !important;
+}
+#contact .contact-form h3 { margin-top: 0; }
+#contact .contact-copy .eyebrow { color: #a45e45; }
+
+@media (max-width: 680px) {
+  .appointments-page {
+    padding-top: 54px;
+    padding-bottom: 58px;
+  }
+  .appointments-page .booking-panel {
+    padding: 18px 12px;
+  }
+  .appointments-page .halaxy-embed-wrap {
+    min-height: 1100px;
+    height: 1100px;
+  }
+  .appointments-page .halaxy-embed-wrap iframe {
+    height: 1100px !important;
+    min-height: 1100px !important;
+  }
+}
+
+
+/* =========================================================
+   APPOINTMENTS — DISTINCT, CALM BOOKING PAGE
+   Deliberately separates booking from the Fees section.
+   ========================================================= */
+.appointments-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(76px, 8vw, 112px) 0 clamp(84px, 9vw, 120px);
+  background:
+    radial-gradient(ellipse at 7% 12%, rgba(188, 211, 157, .10), transparent 34%),
+    radial-gradient(ellipse at 94% 88%, rgba(211, 174, 104, .09), transparent 32%),
+    #153f33;
+  border-top: 1px solid rgba(239, 222, 177, .38);
+  border-bottom: 1px solid rgba(239, 222, 177, .24);
+}
+.appointments-page::before,
+.appointments-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(225, 211, 165, .13);
+  border-radius: 50%;
+}
+.appointments-page::before {
+  width: min(46vw, 560px);
+  aspect-ratio: 1;
+  top: -34%;
+  right: -13%;
+}
+.appointments-page::after {
+  width: min(36vw, 430px);
+  aspect-ratio: 1;
+  bottom: -35%;
+  left: -12%;
+}
+.appointments-page > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.appointments-intro {
+  max-width: 820px;
+  margin: 0 auto clamp(34px, 4vw, 52px);
+  text-align: center;
+}
+.appointment-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 25px;
+  color: #e4c27b;
+  font: 600 .68rem/1.2 var(--sans);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.appointment-kicker span:first-child {
+  color: #f0d99f;
+  letter-spacing: .12em;
+}
+.appointment-kicker i {
+  display: block;
+  width: 42px;
+  height: 1px;
+  background: rgba(231, 204, 145, .7);
+}
+.appointments-intro .eyebrow {
+  color: #e3c17c;
+  letter-spacing: .17em;
+}
+.appointments-intro h2 {
+  max-width: 780px;
+  margin: 13px auto 17px;
+  color: #f7f2e6;
+  font: 500 clamp(2.45rem, 5vw, 4.15rem)/1.04 var(--serif);
+  letter-spacing: -.035em;
+}
+.appointments-intro p {
+  max-width: 610px;
+  margin: 0 auto;
+  color: rgba(247, 242, 230, .82);
+  font: 400 1rem/1.8 var(--sans);
+}
+.appointments-page .booking-panel {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 48px);
+  background: #f7f3e9;
+  border: 1px solid rgba(234, 213, 164, .72);
+  border-radius: 3px 34px 3px 3px;
+  box-shadow: 0 24px 65px rgba(3, 26, 21, .25);
+}
+.appointments-page .booking-panel-heading {
+  max-width: 720px;
+  margin: 0 auto 27px;
+  text-align: center;
+}
+.appointments-page .booking-panel-heading .eyebrow {
+  color: #9c624a;
+  letter-spacing: .15em;
+}
+.appointments-page .booking-panel-heading h3 {
+  margin: 9px 0 10px;
+  color: #173f33;
+  font: 500 clamp(1.65rem, 3vw, 2.25rem)/1.12 var(--serif);
+}
+.appointments-page .booking-panel-heading p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #5c665e;
+  font: 400 .94rem/1.75 var(--sans);
+}
+.appointments-page .halaxy-embed-wrap {
+  width: 100%;
+  height: 1050px;
+  min-height: 1050px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(23, 63, 51, .16);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 4px rgba(23, 63, 51, .04);
+}
+.appointments-page .halaxy-embed-wrap iframe {
+  display: block;
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 1050px !important;
+  min-height: 1050px !important;
+  border: 0 !important;
+  background: #fff;
+}
+@media (max-width: 680px) {
+  .appointments-page {
+    padding: 62px 0 70px;
+  }
+  .appointments-page::before {
+    width: 78vw;
+    top: -12%;
+    right: -34%;
+  }
+  .appointments-page::after {
+    width: 68vw;
+    bottom: -13%;
+    left: -32%;
+  }
+  .appointments-intro {
+    margin-bottom: 29px;
+    padding: 0 5px;
+  }
+  .appointment-kicker {
+    margin-bottom: 20px;
+    font-size: .61rem;
+  }
+  .appointments-intro h2 {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+    line-height: 1.02;
+  }
+  .appointments-intro p {
+    font-size: .92rem;
+    line-height: 1.7;
+  }
+  .appointments-page .booking-panel {
+    padding: 22px 12px 14px;
+    border-radius: 2px 24px 2px 2px;
+  }
+  .appointments-page .booking-panel-heading {
+    margin-bottom: 22px;
+    padding: 0 7px;
+  }
+  .appointments-page .halaxy-embed-wrap {
+    height: 1100px;
+    min-height: 1100px;
+  }
+  .appointments-page .halaxy-embed-wrap iframe {
+    height: 1100px !important;
+    min-height: 1100px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL PROFILE REFINEMENTS
+   ========================================================= */
+
+/* Circular portrait placeholder for Michelle */
+.therapy-photo-placeholder {
+  width: min(100%, 390px);
+  aspect-ratio: 1 / 1;
+  min-height: 0 !important;
+  height: auto;
+  justify-self: center;
+  border-radius: 50% !important;
+  overflow: hidden;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(225,205,151,.30), transparent 42%),
+    linear-gradient(145deg, rgba(8,43,35,.22), rgba(8,43,35,.82)),
+    #315b49;
+  box-shadow: 0 0 0 8px rgba(225, 233, 223, .55), 0 0 0 9px rgba(190,160,99,.5);
+}
+.therapy-photo-placeholder span {
+  font-size: clamp(1.55rem, 2.5vw, 1.9rem);
+}
+.therapy-photo-placeholder small {
+  font-size: .6rem;
+}
+
+/* Make the 20+ years figure in the upper Meet Michelle band more prominent */
+.hero-meet-experience-text {
+  font-size: 1.04rem !important;
+  line-height: 1.28 !important;
+}
+.hero-meet-experience-text strong {
+  display: inline-block;
+  margin-bottom: 2px;
+  color: #173f35;
+  font: 500 1.8rem/.95 var(--serif);
+  letter-spacing: -.04em;
+}
+@media (max-width: 680px) {
+  .therapy-photo-placeholder {
+    width: min(72vw, 300px);
+  }
+  .hero-meet-experience-text {
+    font-size: .86rem !important;
+  }
+  .hero-meet-experience-text strong {
+    font-size: 1.55rem;
+  }
+}
+
+
+/* Therapy modalities — clean editorial presentation, no bullet points */
+.therapy-modalities-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 30px !important;
+  margin: 25px 0 28px !important;
+  padding: 0 !important;
+  list-style: none !important;
+  border-top: 1px solid rgba(24, 63, 53, .22);
+}
+.therapy-modalities-list li {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  padding: 13px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(24, 63, 53, .18) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #173f32 !important;
+  font: 500 .91rem/1.45 var(--sans) !important;
+}
+.therapy-modalities-list li::before {
+  content: none !important;
+  display: none !important;
+}
+@media (max-width: 680px) {
+  .therapy-modalities-list {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+  .therapy-modalities-list li {
+    min-height: 49px;
+    padding: 11px 0 !important;
+  }
+}
+
+
+/* Therapy modalities — individual sage panels inspired by the reference */
+.therapy-modalities-list {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+  margin: 25px 0 28px !important;
+  padding: 0 !important;
+  list-style: none !important;
+  border: 0 !important;
+}
+.therapy-modalities-list li {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 58px !important;
+  padding: 15px 22px !important;
+  border: 0 !important;
+  border-left: 2px solid #bd9450 !important;
+  border-radius: 0 3px 3px 0 !important;
+  background: #e9ede5 !important;
+  color: #173f32 !important;
+  font: 600 .96rem/1.45 var(--sans) !important;
+  letter-spacing: .005em;
+  box-shadow: none !important;
+}
+.therapy-modalities-list li::before {
+  display: none !important;
+  content: none !important;
+}
+@media (max-width: 680px) {
+  .therapy-modalities-list {
+    gap: 8px !important;
+    margin: 21px 0 24px !important;
+  }
+  .therapy-modalities-list li {
+    min-height: 54px !important;
+    padding: 13px 16px !important;
+    font-size: .9rem !important;
+  }
+}
