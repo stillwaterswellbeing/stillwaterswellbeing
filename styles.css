@@ -5221,3 +5221,76 @@ html {
     margin-top: 0 !important;
   }
 }
+
+/* MOBILE HERO LOGO — centre it in the space between the navigation and headline. */
+@media (max-width: 680px) {
+  .hero-layout-two {
+    padding-top: 18px !important;
+    padding-bottom: 30px !important;
+  }
+
+  .hero-layout-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+  }
+
+  .hero-layout-inner > .hero-emblem-wrap {
+    position: relative !important;
+    inset: auto !important;
+    order: -1 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 10px auto 22px !important;
+    padding: 0 !important;
+    transform: none !important;
+    z-index: 1 !important;
+  }
+
+  .hero-layout-inner > .hero-emblem-wrap .hero-emblem-glass {
+    position: relative !important;
+    inset: auto !important;
+    width: min(43vw, 172px) !important;
+    max-width: 172px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .hero-layout-inner > .hero-emblem-wrap .hero-emblem-logo {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    transform: none !important;
+  }
+
+  .hero-layout-inner > .hero-copy {
+    position: relative !important;
+    order: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 22px !important;
+    transform: none !important;
+    z-index: 1 !important;
+  }
+
+  .hero-layout-inner > .hero-copy h1 {
+    margin-top: 0 !important;
+  }
+}
